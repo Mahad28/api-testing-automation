@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="API Testing Suite" verbose="1">
+    
+    <!-- Test Groups -->
+    <groups>
+        <run>
+            <include name="smoke"/>
+            <include name="regression"/>
+            <include name="api"/>
+        </run>
+    </groups>
+    
+    <!-- Test Classes -->
+    <test name="REST API Tests" preserve-order="true">
+        <classes>
+            <class name="com.mahadsiddiqui.tests.rest.UserApiTests"/>
+        </classes>
+    </test>
+    
+    <!-- Parallel execution configuration -->
+    <listeners>
+        <listener class-name="com.mahadsiddiqui.listeners.TestListener"/>
+        <listener class-name="com.mahadsiddiqui.listeners.AllureListener"/>
+    </listeners>
+    
+    <!-- Parameters -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="environment" value="test"/>
+    <parameter name="parallel" value="false"/>
+    
+</suite>
